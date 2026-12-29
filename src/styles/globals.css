@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-midnight: #110a1d;
+  --color-plum: #1d1230;
+  --color-plum-deep: #170d27;
+  --color-burgundy: #3b1126;
+  --color-rose-muted: #d48ca0;
+  --color-lavender-soft: #b8a4d9;
+  --color-champagne: #dfc496;
+  --color-ivory: #f7f2ec;
+  --color-ivory-muted: #cbc0b8;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+:root {
+  color-scheme: dark;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+html,
+body {
+  background-color: #110a1d;
+  color: #f7f2ec;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle photographic film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Realistic warm cotton paper texture for the letter */
+.linen-paper {
+  background-color: #f4ece1;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 251, 244, 0.8), transparent 60%),
+    radial-gradient(circle at 80% 85%, rgba(214, 193, 168, 0.35), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(130, 102, 78, 0.025) 0px,
+      rgba(130, 102, 78, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(130, 102, 78, 0.02) 0px,
+      rgba(130, 102, 78, 0.02) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+/* Subtle archival Polaroid paper surface */
+.polaroid-paper {
+  background: linear-gradient(165deg, #fbf7f2 0%, #efe6db 100%);
+}
+
+/* Soft glass surface used sparingly */
+.velvet-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 17, 46, 0.62) 0%,
+    rgba(19, 11, 31, 0.72) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(223, 196, 150, 0.16);
+  box-shadow:
+    0 24px 70px rgba(6, 3, 12, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(17, 10, 29, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(223, 196, 150, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 196, 150, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
