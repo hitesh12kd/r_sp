@@ -70,6 +70,26 @@ revoke all on public.date_responses from anon;
 revoke all on public.proposal_responses from anon;
 revoke all on public.admin_users from anon;
 
+-- Ensure existing partial tables (if created manually earlier) have required columns
+alter table public.date_responses
+  add column if not exists invitation_choice text not null default 'yes',
+  add column if not exists submission_key uuid unique;
+
+alter table public.proposal_responses
+  add column if not exists submission_key uuid unique;
+
+-- Explicit grants for server service_role & authenticated admin reads
+grant usage on schema public to anon, authenticated, service_role;
+grant all on public.date_responses to service_role;
+grant all on public.proposal_responses to service_role;
+grant all on public.admin_users to service_role;
+grant select on public.date_responses to authenticated;
+grant select on public.proposal_responses to authenticated;
+grant select on public.admin_users to authenticated;
+
+-- Reload PostgREST schema cache immediately
+notify pgrst, 'reload schema';
+
 -- Authenticated admin SELECT policies
 drop policy if exists "Only admins can read date_responses" on public.date_responses;
 create policy "Only admins can read date_responses"

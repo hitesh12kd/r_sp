@@ -42,7 +42,7 @@ export function JourneyExperience() {
     React.useState<SavedProposalSummary | null>(null);
   const [hydrated, setHydrated] = React.useState(false);
 
-  const { isPlaying, toggle } = useBackgroundMusic();
+  const { isPlaying, toggle, start } = useBackgroundMusic();
 
   // Restore confirmed submission state & progress after a refresh
   React.useEffect(() => {
@@ -122,7 +122,11 @@ export function JourneyExperience() {
           className="w-full"
         >
           {stage === 0 && (
-            <WelcomeStage onNext={() => goTo(1)} musicPlaying={isPlaying} />
+            <WelcomeStage
+              onNext={() => goTo(1)}
+              onSoundPrompt={() => void start()}
+              musicPlaying={isPlaying}
+            />
           )}
           {stage === 1 && <NewYearStage onNext={() => goTo(2)} />}
           {stage === 2 && <AboutHerStage onNext={() => goTo(3)} />}

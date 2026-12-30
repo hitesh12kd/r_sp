@@ -31,8 +31,8 @@ export default async function AdminPage() {
           </p>
           <ul className="mt-4 space-y-1.5 rounded-xl border border-white/10 bg-[#12091f]/70 p-4 text-left font-mono text-xs text-[#e7ddd4]">
             <li>NEXT_PUBLIC_SUPABASE_URL</li>
-            <li>NEXT_PUBLIC_SUPABASE_ANON_KEY</li>
-            <li>SUPABASE_SERVICE_ROLE_KEY</li>
+            <li>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</li>
+            <li>SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_SECRET_KEY)</li>
             <li>ADMIN_EMAILS</li>
           </ul>
           <p className="mt-4 text-xs text-[#aba0b3]">

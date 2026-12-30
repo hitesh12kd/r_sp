@@ -16,12 +16,14 @@ interface WelcomeStageProps {
 
 export function WelcomeStage({
   onNext,
+  onSoundPrompt,
   musicPlaying,
 }: WelcomeStageProps) {
   const [opening, setOpening] = React.useState(false);
 
   const handleOpen = () => {
     if (opening) return;
+    onSoundPrompt?.();
     setOpening(true);
     window.setTimeout(() => {
       onNext();
@@ -123,7 +125,7 @@ export function WelcomeStage({
 
           {!musicPlaying && (
             <p className="text-[11px] tracking-[0.06em] text-[#cbc0b8]/65">
-              For the softest experience, tap Sound in the top corner.
+              Music fades in gently when you open — mute anytime above.
             </p>
           )}
         </motion.div>

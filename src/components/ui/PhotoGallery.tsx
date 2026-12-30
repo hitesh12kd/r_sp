@@ -93,6 +93,7 @@ export function PolaroidCard({
               sizes="(max-width: 640px) 85vw, 320px"
               onError={() => setImgError(true)}
               className="object-cover"
+              style={{ objectPosition: photo.objectPosition ?? "center center" }}
             />
           </div>
         ) : (

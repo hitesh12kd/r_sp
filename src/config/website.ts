@@ -17,6 +17,8 @@ export interface HerPhotoConfig {
   caption: string;
   dateLabel: string;
   rotation: number;
+  /** Optional focal point inside the Polaroid frame (e.g. "50% 35%") */
+  objectPosition?: string;
 }
 
 export interface DateVibeOption {
@@ -38,8 +40,8 @@ export const websiteConfig = {
   // ---------------------------------------------------------------------------
   // Personal Identity
   // ---------------------------------------------------------------------------
-  herName: "[HER NAME]",
-  herNickname: "[HER NICKNAME]",
+  herName: "Riyuu",
+  herNickname: "Riyuu",
   senderName: "Me",
   year: 2027,
 
@@ -99,35 +101,30 @@ export const websiteConfig = {
     photos: [
       {
         id: "photo-1",
-        src: null,
-        alt: "Placeholder frame for your favorite photograph of her",
+        src: "/images/her/photo-1.jpg",
+        alt: "Close-up smiling portrait in a cream hoodie with a white hibiscus flower",
         caption: "My favorite smile",
         dateLabel: "Memory 01",
         rotation: -2.2,
+        objectPosition: "50% 35%",
       },
       {
         id: "photo-2",
-        src: null,
-        alt: "Placeholder frame for a second photograph of her",
+        src: "/images/her/photo-2.jpg",
+        alt: "Smiling in the desert beside a decorated camel",
         caption: "A moment worth keeping",
         dateLabel: "Memory 02",
         rotation: 1.8,
+        objectPosition: "50% 38%",
       },
       {
         id: "photo-3",
-        src: null,
-        alt: "Placeholder frame for a third photograph of her",
+        src: "/images/her/photo-3.jpg",
+        alt: "Standing outside a desert camp tent with arms open wide",
         caption: "Pure warmth",
         dateLabel: "Memory 03",
         rotation: -1.4,
-      },
-      {
-        id: "photo-4",
-        src: null,
-        alt: "Placeholder frame for a fourth photograph of her",
-        caption: "Simply you",
-        dateLabel: "Memory 04",
-        rotation: 2.1,
+        objectPosition: "50% 72%",
       },
     ] satisfies HerPhotoConfig[],
     compliments: [
@@ -372,9 +369,9 @@ export const websiteConfig = {
   // cleanly with zero copyright issues (and only starts on user interaction).
   // ---------------------------------------------------------------------------
   music: {
-    src: null as string | null,
-    title: "Soft Midnight Prelude",
-    targetVolume: 0.35,
+    src: "/music/song.mp3" as string | null,
+    title: "Our Song",
+    targetVolume: 0.4,
   },
 };
 

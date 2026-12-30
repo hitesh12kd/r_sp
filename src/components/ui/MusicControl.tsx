@@ -201,6 +201,7 @@ export function useBackgroundMusic() {
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
   const fadeRafRef = React.useRef<number | null>(null);
   const synthRef = React.useRef<AmbientAudioEngine | null>(null);
+  const userMutedRef = React.useRef(false);
   const customSrc = websiteConfig.music.src;
   const targetVolume = websiteConfig.music.targetVolume;
 
@@ -242,24 +243,63 @@ export function useBackgroundMusic() {
     };
   }, [cancelFade]);
 
+  const ensureAudioElement = React.useCallback(() => {
+    if (!customSrc) return null;
+    if (!audioRef.current) {
+      const el = new Audio(customSrc);
+      el.loop = true;
+      el.preload = "auto";
+      el.volume = 0;
+      audioRef.current = el;
+    }
+    return audioRef.current;
+  }, [customSrc]);
+
+  const start = React.useCallback(async () => {
+    if (isPlaying || userMutedRef.current) return;
+
+    if (customSrc) {
+      const el = ensureAudioElement();
+      if (!el) return;
+      try {
+        await el.play();
+        setIsPlaying(true);
+        fadeAudio(el, targetVolume, 1600, false);
+      } catch (err) {
+        console.warn(`[Music] Could not play "${customSrc}".`, err);
+        setIsPlaying(false);
+      }
+      return;
+    }
+
+    if (!synthRef.current) {
+      synthRef.current = new AmbientAudioEngine();
+    }
+    try {
+      await synthRef.current.start(targetVolume);
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
+    }
+  }, [customSrc, ensureAudioElement, fadeAudio, isPlaying, targetVolume]);
+
   const toggle = React.useCallback(async () => {
     if (customSrc) {
-      if (!audioRef.current) {
-        const el = new Audio(customSrc);
-        el.loop = true;
-        el.volume = 0;
-        audioRef.current = el;
-      }
+      const el = ensureAudioElement();
+      if (!el) return;
 
       if (isPlaying) {
+        userMutedRef.current = true;
         setIsPlaying(false);
-        fadeAudio(audioRef.current, 0, 900, true);
+        fadeAudio(el, 0, 900, true);
       } else {
+        userMutedRef.current = false;
         try {
-          await audioRef.current.play();
+          await el.play();
           setIsPlaying(true);
-          fadeAudio(audioRef.current, targetVolume, 1400, false);
-        } catch {
+          fadeAudio(el, targetVolume, 1400, false);
+        } catch (err) {
+          console.warn(`[Music] Could not play "${customSrc}".`, err);
           setIsPlaying(false);
         }
       }
@@ -271,9 +311,11 @@ export function useBackgroundMusic() {
     }
 
     if (isPlaying) {
+      userMutedRef.current = true;
       synthRef.current.stop();
       setIsPlaying(false);
     } else {
+      userMutedRef.current = false;
       try {
         await synthRef.current.start(targetVolume);
         setIsPlaying(true);
@@ -281,7 +323,7 @@ export function useBackgroundMusic() {
         setIsPlaying(false);
       }
     }
-  }, [customSrc, fadeAudio, isPlaying, targetVolume]);
+  }, [customSrc, ensureAudioElement, fadeAudio, isPlaying, targetVolume]);
 
-  return { isPlaying, toggle };
+  return { isPlaying, toggle, start };
 }

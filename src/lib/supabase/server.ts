@@ -2,35 +2,45 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
-export function isSupabasePublicConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+function getPublicKey(): string | undefined {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    undefined
   );
+}
+
+function getServiceKey(): string | undefined {
+  return (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    undefined
+  );
+}
+
+export function isSupabasePublicConfigured(): boolean {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && getPublicKey());
 }
 
 export function isSupabaseServiceConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-  );
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && getServiceKey());
 }
 
 /**
- * Cookie-scoped Supabase server client using the anon key.
+ * Cookie-scoped Supabase server client using the publishable/anon key.
  * Used for checking authenticated admin sessions.
  */
 export async function createSupabaseServerClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const publicKey = getPublicKey();
 
-  if (!url || !anonKey) {
+  if (!url || !publicKey) {
     return null;
   }
 
   const cookieStore = await cookies();
 
-  return createServerClient(url, anonKey, {
+  return createServerClient(url, publicKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -51,12 +61,12 @@ export async function createSupabaseServerClient() {
 }
 
 /**
- * Privileged server-only client using the service role key.
+ * Privileged server-only client using the service_role or sb_secret key.
  * NEVER import or call this from Client Components.
  */
 export function createSupabaseServiceClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceKey = getServiceKey();
 
   if (!url || !serviceKey) {
     return null;
@@ -74,10 +84,12 @@ export function createSupabaseServiceClient() {
  * Checks whether an authenticated Supabase user is an authorized admin.
  * Honors ADMIN_EMAILS allowlist when configured, or app_metadata.role === 'admin'.
  */
-export function isAuthorizedAdmin(user: {
-  email?: string | null;
-  app_metadata?: Record<string, unknown>;
-} | null): boolean {
+export function isAuthorizedAdmin(
+  user: {
+    email?: string | null;
+    app_metadata?: Record<string, unknown>;
+  } | null
+): boolean {
   if (!user) return false;
 
   const role = user.app_metadata?.role;
